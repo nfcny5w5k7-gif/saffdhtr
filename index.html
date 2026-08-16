@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11100e">
+<meta name="description" content="Личный блог — заметки о вкусе, работе, технологиях и жизни.">
+<title>PRIVATE / Личный блог</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#11100e;--paper:#e9e5dc;--muted:#817d74;--line:rgba(17,16,14,.18);
+ --gold:#a58b5c;--white:#f3f0e8;--serif:"EB Garamond",Georgia,serif;
+ --sans:"Manrope",Arial,sans-serif;--mono:"DM Mono",monospace;--black:"UnifrakturCook",serif
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}.wrap{width:min(1240px,calc(100% - 72px));margin:auto}
+.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
+.logo{font-family:var(--serif);font-size:25px;letter-spacing:.08em}.logo span{font-family:var(--black);font-size:32px;margin-right:7px}
+.nav{display:flex;gap:34px;font:400 10px var(--mono);text-transform:uppercase;letter-spacing:.16em}.nav a{opacity:.65;transition:.4s}.nav a:hover{opacity:1;color:var(--gold)}
+.hero{min-height:calc(100vh - 82px);display:grid;grid-template-columns:1.35fr .65fr;align-items:end;padding:80px 0 72px;position:relative}
+.kicker{font:400 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+h1{font:400 clamp(74px,11.5vw,168px) var(--serif);line-height:.76;letter-spacing:-.055em;margin:0;max-width:950px}
+h1 em{font-style:italic;color:#5d574e}.hero-mark{font-family:var(--black);font-size:110px;color:var(--gold);line-height:.7;display:inline-block;margin-right:10px}
+.hero-side{border-left:1px solid var(--line);padding:0 0 8px 36px;max-width:300px;justify-self:end}
+.hero-side p{font:400 12px/1.8 var(--mono);color:#5d5952;margin:0}
+.scroll{position:absolute;bottom:28px;left:0;font:400 9px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.scroll:after{content:"";display:inline-block;width:45px;height:1px;background:var(--ink);vertical-align:middle;margin-left:12px}
+.intro{background:var(--ink);color:var(--white);padding:150px 0}
+.intro-grid{display:grid;grid-template-columns:.45fr 1fr;gap:90px}.index{font:400 10px var(--mono);letter-spacing:.18em;color:#827b70}
+.lead{font:400 clamp(38px,5.5vw,76px) var(--serif);line-height:1.02;letter-spacing:-.035em;margin:0}
+.lead:first-letter{font-family:var(--black);font-size:1.6em;line-height:.5;color:var(--gold);float:left;padding:10px 12px 0 0}
+.meta{margin-top:48px;display:flex;justify-content:space-between;border-top:1px solid rgba(243,240,232,.2);padding-top:18px;font:400 10px var(--mono);color:#918b81}
+.section{padding:145px 0}.section-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:70px}
+.section-title{font:400 55px var(--serif);margin:0;letter-spacing:-.04em}.section-no{font:400 10px var(--mono);color:var(--muted)}
+.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 70px}.post{padding:0 0 55px;border-bottom:1px solid var(--line);margin-bottom:55px;transition:transform .6s}.post:hover{transform:translateY(-5px)}
+.post:nth-child(3){grid-column:1/-1;max-width:650px}.date{font:400 9px var(--mono);letter-spacing:.15em;color:var(--muted);text-transform:uppercase}.post h3{font:400 43px/1 var(--serif);letter-spacing:-.03em;margin:18px 0}.post p{font:300 14px/1.8 var(--sans);color:#625e56;max-width:520px;margin:0}.read{display:inline-block;margin-top:24px;font:400 9px var(--mono);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px}
+.manifesto{background:#d9d4c9;padding:150px 0}.manifesto-inner{max-width:1040px}.quote{font:400 italic clamp(45px,7vw,100px) var(--serif);line-height:.92;letter-spacing:-.05em;margin:0}.quote-mark{color:var(--gold);font-style:normal}
+.about{padding:150px 0}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:120px}.portrait{aspect-ratio:4/5;background:#c5c0b5;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.portrait:before{content:"P";font:700 300px var(--black);color:#aaa498;transform:rotate(-8deg)}.portrait small{position:absolute;bottom:15px;left:15px;font:400 8px var(--mono);letter-spacing:.15em}
+.about h2{font:400 68px/1 var(--serif);letter-spacing:-.05em;margin:0 0 35px}.about p{font:300 16px/1.9 var(--sans);max-width:620px;color:#5e5a53}.signature{font:400 40px var(--serif);font-style:italic;margin-top:55px;color:#5b554b}
+.footer{background:var(--ink);color:var(--white);padding:95px 0 35px}.footer-main{display:flex;justify-content:space-between;align-items:flex-end}.footer h2{font:400 clamp(52px,8vw,105px) var(--serif);line-height:.82;margin:0;letter-spacing:-.05em}.footer h2 em{color:var(--gold)}.contact{font:400 10px var(--mono);line-height:2;color:#9c9589;text-align:right}.bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:100px;padding-top:20px;display:flex;justify-content:space-between;font:400 8px var(--mono);letter-spacing:.12em;color:#777167}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1.15s cubic-bezier(.2,.7,.2,1),transform 1.15s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}.delay1{transition-delay:.12s}.delay2{transition-delay:.24s}.delay3{transition-delay:.36s}
+@media(max-width:800px){
+ .wrap{width:min(100% - 36px,1240px)}.top{height:70px}.nav{gap:13px;font-size:8px}.nav a:nth-child(2){display:none}
+ .hero{grid-template-columns:1fr;min-height:calc(100vh - 70px);padding:80px 0}.hero-side{display:none}h1{font-size:20vw}.hero-mark{font-size:20vw}.intro,.section,.manifesto,.about{padding:90px 0}
+ .intro-grid,.about-grid{grid-template-columns:1fr;gap:40px}.lead{font-size:12vw}.posts{grid-template-columns:1fr;gap:0}.post:nth-child(3){grid-column:auto}.post h3{font-size:38px}
+ .about h2{font-size:54px}.footer-main{display:block}.contact{text-align:left;margin-top:45px}.bottom{margin-top:70px}
+}
+
+/* FIRE INTERACTION */
+#fireCanvas{
+  position:fixed; inset:0; width:100%; height:100%;
+  z-index:9998; pointer-events:none; opacity:0;
+  mix-blend-mode:screen; transition:opacity .35s ease;
+}
+#fireCanvas.active{opacity:1}
+.burn-vignette{
+  position:fixed; inset:0; z-index:9997; pointer-events:none; opacity:0;
+  background:
+    radial-gradient(ellipse at var(--fire-x,50%) var(--fire-y,50%),
+      transparent 0%, transparent 18%, rgba(91,25,4,.08) 42%,
+      rgba(28,10,2,.38) 76%, rgba(0,0,0,.68) 100%);
+  transition:opacity .5s ease;
+}
+.burn-vignette.active{opacity:1}
+.fire-phrase{
+  position:fixed; z-index:10000; left:50%; top:50%;
+  transform:translate(-50%,-50%) scale(.82);
+  width:min(900px,90vw); text-align:center;
+  pointer-events:none; opacity:0;
+  color:#f2eadc;
+  font:400 clamp(42px,7vw,105px)/.9 "EB Garamond",Georgia,serif;
+  font-style:italic; letter-spacing:-.045em;
+  text-shadow:0 2px 24px rgba(0,0,0,.85),0 0 40px rgba(185,71,10,.35);
+}
+.fire-phrase.show{
+  animation:phraseReveal 2.8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.fire-phrase small{
+  display:block; margin-top:25px;
+  font:400 9px "DM Mono",monospace;
+  font-style:normal; letter-spacing:.25em;
+  text-transform:uppercase; color:#c4b8a5;
+}
+@keyframes phraseReveal{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.82);filter:blur(12px)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
+  72%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.035);filter:blur(1px)}
+}
+.fire-hint{
+ position:fixed;left:50%;bottom:26px;z-index:10001;transform:translateX(-50%);
+ font:400 8px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;
+ color:#b8afa1;opacity:.7;pointer-events:none;transition:opacity .4s
+}
+.fire-hint.hide{opacity:0}
+
+/* REAL FIRE V2 */
+#fireCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:99999;pointer-events:none;display:block;mix-blend-mode:screen}
+#fireMessage{position:fixed;left:50%;top:50%;z-index:100001;transform:translate(-50%,-50%) scale(.7);opacity:0;pointer-events:none;text-align:center;color:#ffe2ad;font:italic 400 clamp(40px,7vw,105px)/.88 var(--serif);letter-spacing:-.045em;white-space:nowrap;text-shadow:0 0 8px #fff0b0,0 0 22px #ff9d22,0 0 65px #ff3d00;transition:opacity 1.4s,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+#fireMessage.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#fireHint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:100002;pointer-events:none;color:#efe4d2;font:400 9px var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.fire-vignette{position:fixed;inset:0;z-index:99998;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(255,100,10,.2),transparent 34%,rgba(0,0,0,.38) 100%);transition:opacity .5s}
+.fire-vignette.on{opacity:1}
+.fire-burn{position:fixed;inset:0;z-index:99997;pointer-events:none;opacity:0;box-shadow:inset 0 0 100px rgba(255,54,0,.4),inset 0 0 240px rgba(255,120,0,.18);transition:opacity .8s}
+.fire-burn.on{opacity:1}
+@media(max-width:700px){#fireMessage{white-space:normal;width:92%;font-size:17vw}}
+
+/* PAGE BURNING EFFECT */
+.paper-burn{
+  position:fixed;inset:0;z-index:99996;pointer-events:none;opacity:0;
+  background:
+    radial-gradient(ellipse at var(--bx,50%) var(--by,50%),
+      transparent 0 8%,
+      rgba(18,12,8,.18) 9%,
+      rgba(9,7,5,.55) 13%,
+      rgba(0,0,0,.92) 18%,
+      transparent 24%);
+  filter:url(#burnRough);
+  mix-blend-mode:multiply;
+  transition:opacity .4s;
+}
+.paper-burn.on{opacity:1;clip-path:circle(var(--burn-size,80px) at var(--bx,50%) var(--by,50%));filter:url(#burnRough) drop-shadow(0 0 7px rgba(255,80,0,.55))}
+.paper-burn:after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at var(--bx,50%) var(--by,50%),
+      transparent 0 10%,
+      rgba(255,126,20,.9) 10.2%,
+      rgba(255,48,0,.55) 11%,
+      transparent 12% 100%);
+  filter:blur(2px);
+  opacity:.9;
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<filter id="burnRough">
+  <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="8" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="42" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+</svg>
+
+<canvas id="fireCanvas"></canvas>
+<div class="burn-vignette"></div>
+<div class="fire-phrase" id="firePhrase">Рукописи не горят<small>— touch the page again</small></div>
+<div class="fire-hint" id="fireHint">Коснитесь экрана</div>
+
+<header class="top wrap">
+  <a class="logo" href="#"><span>p</span>private notes</a>
+  <nav class="nav"><a href="#journal">Journal</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div>
+    <div class="kicker reveal">Personal journal / 2026</div>
+    <h1 class="reveal delay1"><span class="hero-mark">A</span>life<br><em>well observed.</em></h1>
+  </div>
+  <aside class="hero-side reveal delay2">
+    <p>Заметки человека, который предпочитает качество скорости, тишину шуму и вещи с историей — вещам с логотипом.</p>
+  </aside>
+  <div class="scroll">Scroll slowly</div>
+</section>
+
+<section class="intro">
+ <div class="wrap intro-grid">
+   <div class="index reveal">01 / Manifesto</div>
+   <div>
+    <p class="lead reveal">Я записываю то, что обычно остаётся между строк: идеи, наблюдения, работу, архитектуру вещей и маленькие решения, из которых складывается хорошая жизнь.</p>
+    <div class="meta reveal delay2"><span>EST. 2026</span><span>LESS, BUT BETTER</span></div>
+   </div>
+ </div>
+</section>
+
+<section class="section" id="journal">
+ <div class="wrap">
+  <div class="section-head reveal"><h2 class="section-title">Journal</h2><span class="section-no">02 — SELECTED NOTES</span></div>
+  <div class="posts">
+   <article class="post reveal"><span class="date">16.08.2026 / 07:40</span><h3>Почему дорогие вещи редко кричат о цене</h3><p>Настоящая роскошь начинается там, где исчезает необходимость что-либо доказывать. Материал, пропорция, пауза — три признака вещи, сделанной надолго.</p><a class="read" href="#">Read note →</a></article>
+   <article class="post reveal delay1"><span class="date">09.08.2026 / 22:15</span><h3>Цифровой минимализм без аскезы</h3><p>Не нужно удалять всё. Нужно оставить только то, что возвращает внимание, а не забирает его. Несколько принципов для спокойной цифровой среды.</p><a class="read" href="#">Read note →</a></article>
+   <article class="post reveal delay2"><span class="date">01.08.2026 / 18:20</span><h3>О вкусе, который нельзя купить</h3><p>Вкус — это не список брендов. Это способность увидеть разницу между красивым и уместным, между дорогим и действительно ценным.</p><a class="read" href="#">Read note →</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="manifesto">
+ <div class="wrap manifesto-inner">
+   <p class="quote reveal"><span class="quote-mark">“</span> Хороший дизайн не пытается впечатлить. Он ведёт себя так, будто всегда здесь был.</p>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="wrap about-grid">
+  <div class="portrait reveal"><small>PORTRAIT / PRIVATE ARCHIVE</small></div>
+  <div>
+   <div class="kicker reveal">03 / About</div>
+   <h2 class="reveal delay1">Человек за<br><em>заметками.</em></h2>
+   <p class="reveal delay2">Это личное пространство без редакционного календаря. Здесь появляются мысли о технологиях, дизайне, бизнесе, автомобилях, книгах и людях. Иногда — просто наблюдение за тем, что обычно проходит мимо.</p>
+   <p class="reveal delay3">Я верю в долгие вещи, ясные интерфейсы, хорошую типографику и уважение к чужому времени.</p>
+   <div class="signature reveal delay3">P.</div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer" id="contact">
+ <div class="wrap">
+  <div class="footer-main">
+   <h2 class="reveal">Let's keep<br><em>in touch.</em></h2>
+   <div class="contact reveal delay1">PRIVATE CORRESPONDENCE<br><br>hello@example.com<br>Telegram / Instagram</div>
+  </div>
+  <div class="bottom"><span>© 2026 PRIVATE NOTES</span><span>BUILT WITH INTENTION</span></div>
+ </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+ })
+},{threshold:.12,rootMargin:"0px 0px -50px 0px"});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* Cinematic fire interaction */
+const canvas = document.getElementById('fireCanvas');
+const ctx = canvas.getContext('2d');
+const vignette = document.querySelector('.burn-vignette');
+const phrase = document.getElementById('firePhrase');
+const hint = document.getElementById('fireHint');
+
+let W,H,dpr,particles=[],embers=[],active=false,last=0,origin={x:0,y:0},cooldown=false;
+
+function resizeFire(){
+  dpr=Math.min(devicePixelRatio||1,2);
+  W=innerWidth; H=innerHeight;
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  canvas.style.width=W+'px'; canvas.style.height=H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener('resize',resizeFire); resizeFire();
+
+function addFlame(x,y,amount=18){
+  for(let i=0;i<amount;i++){
+    particles.push({
+      x:x+(Math.random()-.5)*34,
+      y:y+(Math.random()-.5)*16,
+      vx:(Math.random()-.5)*1.8,
+      vy:-Math.random()*3.4-1.1,
+      life:1,
+      size:Math.random()*20+8,
+      wobble:Math.random()*Math.PI*2,
+      hue:Math.random()<.2?38:18
+    });
+  }
+}
+function addEmber(x,y){
+  if(Math.random()>.34)return;
+  embers.push({
+    x:x+(Math.random()-.5)*60,y:y,
+    vx:(Math.random()-.5)*1.4,vy:-Math.random()*2.7-1,
+    life:1,size:Math.random()*2.2+1
+  });
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  if(!active && particles.length===0 && embers.length===0)return;
+
+  ctx.globalCompositeOperation='lighter';
+
+  particles.forEach(p=>{
+    p.x+=p.vx+Math.sin(p.wobble)*.55;
+    p.y+=p.vy; p.vy-=.008; p.wobble+=.08; p.life-=.018;
+    const s=p.size*p.life;
+    const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,s);
+    g.addColorStop(0,'rgba(255,235,170,.95)');
+    g.addColorStop(.18,'rgba(255,142,28,.85)');
+    g.addColorStop(.55,'rgba(191,42,4,.45)');
+    g.addColorStop(1,'rgba(60,10,0,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,s,0,Math.PI*2); ctx.fill();
+  });
+  particles=particles.filter(p=>p.life>0 && p.y>-80);
+
+  embers.forEach(e=>{
+    e.x+=e.vx; e.y+=e.vy; e.vy+=.015; e.life-=.012;
+    ctx.fillStyle=`rgba(255,${Math.floor(90+e.life*120)},45,${e.life})`;
+    ctx.beginPath();ctx.arc(e.x,e.y,e.size,0,Math.PI*2);ctx.fill();
+  });
+  embers=embers.filter(e=>e.life>0);
+
+  if(active){
+    addFlame(origin.x,origin.y,6);
+    addEmber(origin.x,origin.y);
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+function ignite(x,y){
+  if(cooldown)return;
+  cooldown=true; active=true;
+  origin={x,y};
+  document.documentElement.style.setProperty('--fire-x',(x/W*100)+'%');
+  document.documentElement.style.setProperty('--fire-y',(y/H*100)+'%');
+  canvas.classList.add('active'); vignette.classList.add('active'); hint.classList.add('hide');
+
+  /* Rapid cinematic spread */
+  let n=0;
+  const burst=setInterval(()=>{
+    const radius=Math.min(Math.max(W,H)*.65,n*28);
+    for(let i=0;i<22;i++){
+      const a=Math.random()*Math.PI*2, r=Math.random()*radius;
+      addFlame(x+Math.cos(a)*r,y+Math.sin(a)*r,2);
+    }
+    n++;
+    if(n>18){
+      clearInterval(burst);
+      active=false;
+      phrase.classList.remove('show');
+      void phrase.offsetWidth;
+      phrase.classList.add('show');
+      setTimeout(()=>{
+        canvas.classList.remove('active');
+        vignette.classList.remove('active');
+      },3000);
+      setTimeout(()=>cooldown=false,4200);
+    }
+  },55);
+}
+
+function pointerFire(e){
+  if(e.touches && e.touches.length)e=e.touches[0];
+  ignite(e.clientX,e.clientY);
+}
+addEventListener('pointerdown',pointerFire,{passive:true});
+addEventListener('touchstart',pointerFire,{passive:true});
+
+setTimeout(()=>hint.classList.add('hide'),7000);
+
+/* REAL FIRE V5 — MOUSE IS FIRE, DELAYED INERTIA */
+(() => {
+const c=document.getElementById('fireCanvas'),ctx=c.getContext('2d',{alpha:true});
+const v=document.getElementById('fireVignette'),b=document.getElementById('fireBurn'),paper=document.getElementById('paperBurn');
+const msg=document.getElementById('fireMessage'),hint=document.getElementById('fireHint');
+let W=0,H=0,D=1,last=performance.now(),running=false;
+let mouse={x:innerWidth/2,y:innerHeight/2,tx:innerWidth/2,ty:innerHeight/2,px:innerWidth/2,py:innerHeight/2};
+let flames=[],sparks=[],smoke=[],trail=[],heat=0,burnProgress=0;
+const TAU=Math.PI*2,R=(a,b)=>a+Math.random()*(b-a),clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;ctx.setTransform(D,0,0,D,0,0)}
+resize();addEventListener('resize',resize,{passive:true});
+
+function move(x,y){
+ mouse.tx=x;mouse.ty=y;running=true;heat=Math.min(1,heat+.18);
+ v.classList.add('on');b.classList.add('on');paper.classList.add('on');
+ const px=x/W*100+'%',py=y/H*100+'%';
+ [v,b,paper].forEach(e=>{e.style.setProperty('--fx',px);e.style.setProperty('--fy',py);e.style.setProperty('--bx',px);e.style.setProperty('--by',py)});
+ hint.style.opacity=0;
+ if(!msg.classList.contains('show'))setTimeout(()=>msg.classList.add('show'),900);
+}
+addEventListener('pointermove',e=>move(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>move(e.clientX,e.clientY),{passive:true});
+addEventListener('touchstart',e=>{let t=e.touches[0];if(t)move(t.clientX,t.clientY)},{passive:true});
+addEventListener('touchmove',e=>{let t=e.touches[0];if(t)move(t.clientX,t.clientY)},{passive:true});
+
+function flame(x,y,vx,vy,scale=1){
+ flames.push({x,y,vx:vx+R(-25,25),vy:vy+R(-145,-55),life:R(.28,.95),max:.95,w:R(7,23)*scale,h:R(25,85)*scale,seed:R(0,100)});
+}
+function spark(x,y,vx,vy){
+ sparks.push({x:x+R(-5,5),y:y+R(-5,5),vx:vx+R(-60,60),vy:vy+R(-180,-35),life:R(.35,1.5),max:1.5,r:R(.5,2.2)});
+}
+function smoke(x,y,vx){
+ smoke.push({x:x+R(-12,12),y:y+R(-8,8),vx:vx*.15+R(-18,18),vy:R(-50,-18),life:R(1.1,3.2),max:3.2,r:R(8,22),seed:R(0,20)});
+}
+function trailDot(x,y,r,life){
+ trail.push({x,y,r,life,max:life});
+}
+
+function update(dt){
+ const oldX=mouse.x,oldY=mouse.y;
+ // Delayed inertia: the fire body follows the real cursor.
+ mouse.x += (mouse.tx-mouse.x)*(1-Math.pow(.0008,dt));
+ mouse.y += (mouse.ty-mouse.y)*(1-Math.pow(.0008,dt));
+ const vx=(mouse.x-oldX)/Math.max(dt,.001),vy=(mouse.y-oldY)/Math.max(dt,.001);
+ const speed=Math.hypot(vx,vy);
+ heat=Math.max(.05,heat-dt*.22);
+
+ if(running){
+   const count=Math.min(18,4+Math.floor(speed/70));
+   for(let i=0;i<count;i++)flame(mouse.x,mouse.y,vx*.015,vy*.015,.65+Math.min(speed/600,.7));
+   for(let i=0;i<Math.min(5,1+speed/180);i++)spark(mouse.x,mouse.y,vx*.08,vy*.08);
+   if(Math.random()<.22)smoke(mouse.x,mouse.y,vx);
+   trailDot(mouse.x,mouse.y,Math.min(25,8+speed*.025),.45+Math.min(speed/1000,.7));
+   // The page burn follows the delayed fire, not the raw cursor.
+   burnProgress=Math.min(1,burnProgress+dt*(.012+speed*.000012));
+   paper.style.setProperty('--burn-size',(Math.min(W,H)*(.035+burnProgress*.42))+'px');
+ }
+ flames.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=80*dt;p.vx+=Math.sin(p.seed+p.life*9)*12*dt});
+ sparks.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=110*dt});
+ smoke.forEach(p=>{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx+=Math.sin(p.seed+p.life*4)*5*dt;p.r+=8*dt});
+ trail.forEach(p=>p.life-=dt);
+ flames=flames.filter(p=>p.life>0);sparks=sparks.filter(p=>p.life>0);smoke=smoke.filter(p=>p.life>0);trail=trail.filter(p=>p.life>0);
+}
+function grad(x,y,r,a,b,c,d){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,a);g.addColorStop(.25,b);g.addColorStop(.62,c);g.addColorStop(1,d);return g;
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);if(!running)return;
+ ctx.globalCompositeOperation='lighter';
+ const glow=55+heat*65;
+ ctx.fillStyle=grad(mouse.x,mouse.y,glow,'rgba(255,255,220,.9)','rgba(255,205,55,.5)','rgba(255,60,0,.16)','rgba(255,0,0,0)');
+ ctx.beginPath();ctx.arc(mouse.x,mouse.y,glow,0,TAU);ctx.fill();
+
+ // Delayed fiery tail.
+ trail.forEach(p=>{
+   const a=Math.max(0,p.life/p.max)*.38;
+   ctx.fillStyle=grad(p.x,p.y,p.r,'rgba(255,230,110,'+a+')','rgba(255,120,5,'+(a*.8)+')','rgba(255,30,0,'+(a*.35)+')','rgba(255,0,0,0)');
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill();
+ });
+
+ // Long tongues that point backward while the cursor moves.
+ flames.forEach(p=>{
+   const a=Math.max(0,p.life/p.max);
+   const h=p.h*(.75+.25*Math.sin(performance.now()/100+p.seed));
+   const w=p.w;
+   const tipX=p.x-p.vx*.055,tipY=p.y-h;
+   const g=ctx.createLinearGradient(p.x,p.y,tipX,tipY);
+   g.addColorStop(0,'rgba(255,42,0,'+(a*.8)+')');
+   g.addColorStop(.25,'rgba(255,105,3,'+(a*.88)+')');
+   g.addColorStop(.58,'rgba(255,190,30,'+(a*.7)+')');
+   g.addColorStop(1,'rgba(255,245,160,0)');
+   ctx.fillStyle=g;ctx.beginPath();
+   ctx.moveTo(p.x-w,p.y+5);
+   ctx.bezierCurveTo(p.x-w*1.1,p.y-h*.3,p.x-w*.35,p.y-h*.65,tipX,tipY);
+   ctx.bezierCurveTo(p.x+w*.5,p.y-h*.6,p.x+w*1.1,p.y-h*.25,p.x+w,p.y+5);
+   ctx.closePath();ctx.fill();
+ });
+ // Hot cursor core.
+ ctx.fillStyle=grad(mouse.x,mouse.y,30,'rgba(255,255,245,1)','rgba(255,231,100,.92)','rgba(255,120,0,.55)','rgba(255,0,0,0)');
+ ctx.beginPath();ctx.arc(mouse.x,mouse.y,30,0,TAU);ctx.fill();
+
+ sparks.forEach(p=>{const a=Math.max(0,p.life/p.max);ctx.globalAlpha=a;ctx.fillStyle='rgba(255,190,55,1)';ctx.shadowColor='#ff4d00';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill()});
+ ctx.shadowBlur=0;
+ smoke.forEach(p=>{const a=Math.max(0,p.life/p.max)*.12;ctx.globalAlpha=a;ctx.fillStyle=grad(p.x,p.y,p.r,'rgba(45,35,28,1)','rgba(50,40,32,.35)','rgba(20,15,12,.1)','rgba(0,0,0,0)');ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill()});
+ ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+}
+function loop(t){const dt=Math.min(.033,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();script>
+
+<canvas id="fireCanvas"></canvas>
+<div class="paper-burn" id="paperBurn"></div><div class="fire-vignette" id="fireVignette"></div><div class="fire-burn" id="fireBurn"></div>
+<div id="fireMessage">Рукописи<br>не горят.</div>
+<div id="fireHint">Коснитесь экрана — огонь всё помнит</div>
+
+</body>
+</html>
